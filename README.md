@@ -2,7 +2,7 @@
 
 [Open the fitting room](https://lsreejith443-gif.github.io/virtual-try-on-3.0-beta/)
 
-Upload a front-facing photo of a dress or top. The photo can show someone wearing it. Click **Start camera**, allow video access and step back until your shoulders and hips are visible. Compare with the original or save a PNG snapshot. Stop the camera when finished.
+Allow camera access when the fitting room opens. You can see your live preview before choosing a garment. Step back until your shoulders and hips are visible, then upload a front-facing photo of a dress or top. The photo can show someone wearing it. Use **Start camera** to restart the preview after stopping it. Compare with the original or save a PNG snapshot. Stop the camera when finished.
 
 ## How the preview works
 

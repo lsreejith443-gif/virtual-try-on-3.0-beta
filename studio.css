@@ -83,15 +83,6 @@ body{min-height:100svh;display:flex;flex-direction:column}
 .version strong{font:900 1.16em 'Arial Black',Arial,sans-serif;-webkit-text-stroke:.035em}
 h1{font-variant-ligatures:none;letter-spacing:-.037em;line-height:1.03;text-wrap:balance}
 .first-f{margin-right:.115em}
-body:not(.ready) main{display:grid;grid-template-columns:100%;place-items:center;flex:1;margin:48px auto;width:100%}
-body:not(.ready) .viewer,body:not(.ready) #start-button{display:none}
-body:not(.ready) .studio{text-align:center;width:100%;padding:0}
-body:not(.ready) h1{font-size:clamp(68px,8.6vw,132px);margin:0 0 24px}
-body:not(.ready) .intro{max-width:555px;margin:0 auto 32px;text-wrap:pretty}
-body:not(.ready) .actions{max-width:325px;margin:auto}
-body:not(.ready) #dropzone{background:var(--red);border:0;color:white;font-size:20px;min-height:62px;padding:14px 24px}
-body:not(.ready) #dropzone:hover,body:not(.ready) #dropzone.dropzone--active{background:var(--ink)}
-body:not(.ready) .privacy{margin-top:40px}
 #start-live{display:grid;place-items:center;background:#efeae1}
 #cutout{position:absolute;width:98%;height:98%;object-fit:contain}
 #guide{width:min(94%,760px)}
@@ -104,10 +95,6 @@ footer{margin-top:auto}
 #help{font-size:18px;text-underline-offset:4px}
 @media(max-width:800px){
  .version{font-size:15px}
- body:not(.ready) h1{font-size:clamp(54px,13.4vw,84px)}
- body:not(.ready) h1 i{display:block}
- body:not(.ready) .intro{max-width:410px}
- body:not(.ready) .actions{max-width:275px}
  .brand{font-size:clamp(20px,6vw,30px)}
  header{gap:7px}
  #help{font-size:16px}
@@ -117,3 +104,21 @@ footer{margin-top:auto}
 @media(max-width:355px){.version{font-size:13px}.brand{font-size:18px}#preferences{padding:6px 9px;font-size:14px}}
 
 
+
+#cutout:not([src]),.ready .off,body:not(.ready) #snapshot-btn{display:none}
+.off,#stage-spinner{text-align:center;padding:28px;text-wrap:balance}
+.off p{margin:10px auto 0;max-width:280px}
+#stage-spinner{font-size:21px}
+.frame,.live .frame{height:clamp(440px,calc(100svh - 238px),800px)}
+body:not(.ready) #dropzone{background:var(--red);border-color:var(--red);color:white}
+body:not(.ready) #dropzone:hover{background:var(--ink)}
+body:not(.ready):not(.live) #start-button{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+body:not(.ready):not(.live) #start-button:enabled:hover{background:var(--ink);color:white}
+#start-button:disabled{display:none}
+.live-row button{flex-shrink:0}
+@media(max-width:800px){
+ .frame,.live .frame{height:clamp(245px,46svh,520px)}
+ .live:not(.ready) h1{display:block}
+ .live-row{padding-top:8px}
+ .live-row button{padding:8px 13px}
+}

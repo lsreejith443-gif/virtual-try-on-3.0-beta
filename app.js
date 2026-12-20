@@ -134,7 +134,7 @@ try{warp=makeWarp()}catch(error){console.warn('Using Canvas fitting',error)}
 function stopCamera(){
   document.body.classList.remove('live');
   outline=1;ankleDistance=0;pendingJump=null;
-  originalView=false;byId('compare').hidden=true;
+  originalView=false;byId('compare').textContent='Show original';byId('compare').hidden=true;
   session++; starting=false;byId('start-button').disabled=false; state.isCameraReady=false;
   video.srcObject?.getTracks().forEach(t=>t.stop());
   video.srcObject=null;
@@ -148,7 +148,7 @@ function stopCamera(){
   updateControlsEnabled();
 }
 async function initCamera(){
-  if(starting||state.isCameraReady||!activeGarment())return;
+  if(starting||state.isCameraReady)return;
   if(!poseLandmarker&&!posePending)posePending=initPose().finally(()=>posePending=null);
   const id=++session;
   starting=true;byId('start-button').disabled=true;toggle.hidden=false;toggle.textContent='Cancel';
@@ -169,7 +169,7 @@ async function initCamera(){
     await video.play();
     if(id!==session)return;
     starting=false;state.isCameraReady=true;document.body.classList.add('live');
-    if(innerWidth<=800)canvas.scrollIntoView({block:'center'});
+
     toggle.textContent='Stop camera';stageSpinner.hidden=true;
     updateControlsEnabled();
     startRenderLoop(id);
@@ -315,7 +315,7 @@ function startRenderLoop(id){
     ctx.save();ctx.translate(cw,0);ctx.scale(-1,1);
     ctx.drawImage(video,ox,oy,w,h);ctx.restore();
     const lost=poseLandmarker&&!paused&&missing&&(!lastSeen||now-lastSeen>280);
-    status(paused?'Tracking paused · drag to adjust':state.isPoseLoading?'Live · loading pose tracking…':
+    status(!activeGarment()?'Camera on':paused?'Tracking paused · drag to adjust':state.isPoseLoading?'Live · loading pose tracking…':
       !poseLandmarker?'Live · manual fit':lost?'Show both shoulders and hips':smoothed?'Live · tracking':'Live · looking for shoulders');
     const garment=activeGarment();
     if(garment){
@@ -506,7 +506,7 @@ function renderGarmentStrip() {
   if(n)byId('cutout').src=activeGarment().canvas.toDataURL();
   else {
     byId('cutout').removeAttribute('src');
-    if(starting||state.isCameraReady)stopCamera();
+    paused=false;manual.textContent='Pause tracking';
   }
   dropzoneDefault.textContent=n?'Upload another':'Upload a photo';
   byId('count').textContent=n+(n===1?' item':' items');
@@ -641,5 +641,6 @@ byId('done').onclick=()=>byId('settings').close();
 byId('help').onclick=()=>{byId('demo').src='demo.png';byId('guide').showModal()};
 stopCamera();
 renderGarmentStrip();
+initCamera();
 
 
